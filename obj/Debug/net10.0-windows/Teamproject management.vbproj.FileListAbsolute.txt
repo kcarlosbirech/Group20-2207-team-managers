@@ -1,0 +1,19 @@
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject_management.Form1.resources
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.vbproj.GenerateResource.cache
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.AssemblyInfoInputs.cache
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.AssemblyInfo.vb
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.vbproj.CoreCompileInputs.cache
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\bin\Debug\net10.0-windows\Teamproject management.exe
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\bin\Debug\net10.0-windows\Teamproject management.deps.json
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\bin\Debug\net10.0-windows\Teamproject management.runtimeconfig.json
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\bin\Debug\net10.0-windows\Teamproject management.runtimeconfig.dev.json
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\bin\Debug\net10.0-windows\Teamproject management.dll
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\bin\Debug\net10.0-windows\Teamproject management.pdb
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.dll
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\refint\Teamproject management.dll
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.pdb
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.genruntimeconfig.cache
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\ref\Teamproject management.dll
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproj.72E45E69.Up2Date
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject_management.Dashboard.resources
