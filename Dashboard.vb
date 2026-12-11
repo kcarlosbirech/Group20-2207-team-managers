@@ -1,4 +1,6 @@
-﻿Public Class Dashboard
+﻿
+Public Class Dashboard
+
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
     End Sub
@@ -7,23 +9,27 @@
 
     End Sub
 
-    Private Sub btnreports_Click(sender As Object, e As EventArgs) Handles btnreports.Click
-
-    End Sub
     Private Sub btnprojects_Click(sender As Object, e As EventArgs) Handles btnprojects.Click
-        MessageBox.Show("Button is working!")
+
+        Dim projectForm As New Projects()
+        projectForm.ShowDialog()
+
     End Sub
+
     Private Sub btnMembers_Click(sender As Object, e As EventArgs) Handles btnmembers.Click
-
         MessageBox.Show("Team Members section opened!")
+    End Sub
 
+    Private Sub btnreports_Click(sender As Object, e As EventArgs) Handles btnreports.Click
+        MessageBox.Show("Reports section opened!")
     End Sub
 
     Private Sub btntask_Click(sender As Object, e As EventArgs) Handles btntask.Click
-
+        MessageBox.Show("Manage Tasks section opened!")
     End Sub
 
     Private Sub btndeadlines_Click(sender As Object, e As EventArgs) Handles btndeadlines.Click
-
+        MessageBox.Show("Deadlines section opened!")
     End Sub
+
 End Class

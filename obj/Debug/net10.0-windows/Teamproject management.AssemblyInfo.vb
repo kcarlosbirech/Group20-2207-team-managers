@@ -16,7 +16,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("Teamproject management"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+474f497bac0bd4b2d0042493f10e03a9bfaba26b"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("Teamproject management"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("Teamproject management"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _
