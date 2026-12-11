@@ -1,5 +1,4 @@
-﻿
-Public Class Dashboard
+﻿Public Class Dashboard
 
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -17,11 +16,15 @@ Public Class Dashboard
     End Sub
 
     Private Sub btnMembers_Click(sender As Object, e As EventArgs) Handles btnmembers.Click
+
         MessageBox.Show("Team Members section opened!")
+
     End Sub
 
     Private Sub btnreports_Click(sender As Object, e As EventArgs) Handles btnreports.Click
+
         MessageBox.Show("Reports section opened!")
+
     End Sub
 
     Private Sub btntask_Click(sender As Object, e As EventArgs) Handles btntask.Click
@@ -30,8 +33,12 @@ Public Class Dashboard
         taskForm.ShowDialog()
 
     End Sub
+
     Private Sub btndeadlines_Click(sender As Object, e As EventArgs) Handles btndeadlines.Click
-        MessageBox.Show("Deadlines section opened!")
+
+        Dim deadlineForm As New Deadlines()
+        deadlineForm.ShowDialog()
+
     End Sub
 
 End Class
