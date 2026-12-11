@@ -17,7 +17,8 @@
 
     Private Sub btnMembers_Click(sender As Object, e As EventArgs) Handles btnmembers.Click
 
-        MessageBox.Show("Team Members section opened!")
+        Dim memberForm As New Members()
+        memberForm.ShowDialog()
 
     End Sub
 
