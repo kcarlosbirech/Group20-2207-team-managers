@@ -22,9 +22,12 @@
 
     End Sub
 
+
+
     Private Sub btnreports_Click(sender As Object, e As EventArgs) Handles btnreports.Click
 
-        MessageBox.Show("Reports section opened!")
+        Dim reportForm As New Reports()
+        reportForm.ShowDialog()
 
     End Sub
 
