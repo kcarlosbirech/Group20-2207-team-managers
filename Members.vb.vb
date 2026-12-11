@@ -20,6 +20,8 @@
                                           txtEmail.Text & " | " &
                                           cmbRole.Text
 
+            ProjectData.Members.Add(memberDetails)
+
             lstMembers.Items.Add(memberDetails)
 
             MessageBox.Show("Team member added successfully!")
@@ -45,6 +47,16 @@
     Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnback.Click
 
         Me.Close()
+
+    End Sub
+
+    Private Sub Members_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+        lstMembers.Items.Clear()
+
+        For Each member As String In ProjectData.Members
+            lstMembers.Items.Add(member)
+        Next
 
     End Sub
 

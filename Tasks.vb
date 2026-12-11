@@ -1,5 +1,4 @@
-﻿
-Public Class Tasks
+﻿Public Class Tasks
 
     Private Sub btnAddTask_Click(sender As Object, e As EventArgs) Handles btnAddTask.Click
 
@@ -17,6 +16,8 @@ Public Class Tasks
                                        txtAssignedTo.Text & " | " &
                                        dtpDeadline.Value.ToShortDateString() & " | " &
                                        cmbStatus.Text
+
+            ProjectData.Tasks.Add(taskDetails)
 
             lstTasks.Items.Add(taskDetails)
 
@@ -43,6 +44,16 @@ Public Class Tasks
     Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnback.Click
 
         Me.Close()
+
+    End Sub
+
+    Private Sub Tasks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+        lstTasks.Items.Clear()
+
+        For Each task As String In ProjectData.Tasks
+            lstTasks.Items.Add(task)
+        Next
 
     End Sub
 

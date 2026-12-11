@@ -16,6 +16,9 @@
     <Compile Update="My Project\Projects.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="ProjectData.vb.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Reports.vb.vb">
       <SubType>Form</SubType>
     </Compile>
