@@ -19,3 +19,4 @@ C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproj
 C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject_management.Dashboard.resources
 C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject management.sourcelink.json
 C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject_management.Projects.resources
+C:\Users\USER\OneDrive\Documents\Desktop\Application\project management\Teamproject management\Teamproject management\obj\Debug\net10.0-windows\Teamproject_management.Tasks.resources

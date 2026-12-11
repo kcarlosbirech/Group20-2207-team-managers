@@ -25,9 +25,11 @@ Public Class Dashboard
     End Sub
 
     Private Sub btntask_Click(sender As Object, e As EventArgs) Handles btntask.Click
-        MessageBox.Show("Manage Tasks section opened!")
-    End Sub
 
+        Dim taskForm As New Tasks()
+        taskForm.ShowDialog()
+
+    End Sub
     Private Sub btndeadlines_Click(sender As Object, e As EventArgs) Handles btndeadlines.Click
         MessageBox.Show("Deadlines section opened!")
     End Sub

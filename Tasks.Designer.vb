@@ -1,0 +1,216 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class Tasks
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        title = New Label()
+        taskname = New Label()
+        Label2 = New Label()
+        txtTaskName = New TextBox()
+        lblAssignedTo = New Label()
+        txtAssignedTo = New TextBox()
+        lblDeadline = New Label()
+        Label3 = New Label()
+        dtpDeadline = New DateTimePicker()
+        lblStatus = New Label()
+        cmbStatus = New ComboBox()
+        btnAddTask = New Button()
+        btnClear = New Button()
+        btnback = New Button()
+        lstTasks = New ListBox()
+        SuspendLayout()
+        ' 
+        ' title
+        ' 
+        title.AutoSize = True
+        title.Font = New Font("Arial", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        title.Location = New Point(38, 38)
+        title.Name = "title"
+        title.Size = New Size(305, 43)
+        title.TabIndex = 0
+        title.Text = "MANAGE TASKS"
+        ' 
+        ' taskname
+        ' 
+        taskname.AutoSize = True
+        taskname.Location = New Point(-1, 93)
+        taskname.Name = "taskname"
+        taskname.Size = New Size(94, 25)
+        taskname.TabIndex = 1
+        taskname.Text = "Task name"
+        ' 
+        ' Label2
+        ' 
+        Label2.AutoSize = True
+        Label2.Location = New Point(623, 353)
+        Label2.Name = "Label2"
+        Label2.Size = New Size(0, 25)
+        Label2.TabIndex = 2
+        ' 
+        ' txtTaskName
+        ' 
+        txtTaskName.Location = New Point(99, 93)
+        txtTaskName.Name = "txtTaskName"
+        txtTaskName.Size = New Size(250, 31)
+        txtTaskName.TabIndex = 3
+        txtTaskName.Text = "Leave empty"
+        ' 
+        ' lblAssignedTo
+        ' 
+        lblAssignedTo.AutoSize = True
+        lblAssignedTo.Location = New Point(-1, 152)
+        lblAssignedTo.Name = "lblAssignedTo"
+        lblAssignedTo.Size = New Size(112, 25)
+        lblAssignedTo.TabIndex = 4
+        lblAssignedTo.Text = "Assigned To:"
+        ' 
+        ' txtAssignedTo
+        ' 
+        txtAssignedTo.Location = New Point(130, 146)
+        txtAssignedTo.Name = "txtAssignedTo"
+        txtAssignedTo.Size = New Size(250, 31)
+        txtAssignedTo.TabIndex = 5
+        txtAssignedTo.Text = "Leave empty"
+        ' 
+        ' lblDeadline
+        ' 
+        lblDeadline.AutoSize = True
+        lblDeadline.Location = New Point(-1, 196)
+        lblDeadline.Name = "lblDeadline"
+        lblDeadline.Size = New Size(81, 25)
+        lblDeadline.TabIndex = 6
+        lblDeadline.Text = "Deadline"
+        ' 
+        ' Label3
+        ' 
+        Label3.AutoSize = True
+        Label3.Location = New Point(139, 202)
+        Label3.Name = "Label3"
+        Label3.Size = New Size(0, 25)
+        Label3.TabIndex = 7
+        ' 
+        ' dtpDeadline
+        ' 
+        dtpDeadline.Format = DateTimePickerFormat.Short
+        dtpDeadline.Location = New Point(126, 196)
+        dtpDeadline.Name = "dtpDeadline"
+        dtpDeadline.Size = New Size(300, 31)
+        dtpDeadline.TabIndex = 8
+        ' 
+        ' lblStatus
+        ' 
+        lblStatus.AutoSize = True
+        lblStatus.Location = New Point(-1, 246)
+        lblStatus.Name = "lblStatus"
+        lblStatus.Size = New Size(102, 25)
+        lblStatus.TabIndex = 9
+        lblStatus.Text = "Task Status:"
+        ' 
+        ' cmbStatus
+        ' 
+        cmbStatus.AllowDrop = True
+        cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList
+        cmbStatus.FormattingEnabled = True
+        cmbStatus.Items.AddRange(New Object() {"Not Started", "", "In Progress", "", "Completed"})
+        cmbStatus.Location = New Point(130, 246)
+        cmbStatus.Name = "cmbStatus"
+        cmbStatus.Size = New Size(180, 33)
+        cmbStatus.TabIndex = 10
+        ' 
+        ' btnAddTask
+        ' 
+        btnAddTask.Location = New Point(-1, 292)
+        btnAddTask.Name = "btnAddTask"
+        btnAddTask.Size = New Size(120, 35)
+        btnAddTask.TabIndex = 11
+        btnAddTask.Text = "Add Task"
+        btnAddTask.UseVisualStyleBackColor = True
+        ' 
+        ' btnClear
+        ' 
+        btnClear.Location = New Point(139, 292)
+        btnClear.Name = "btnClear"
+        btnClear.Size = New Size(100, 35)
+        btnClear.TabIndex = 12
+        btnClear.Text = "Clear"
+        btnClear.UseVisualStyleBackColor = True
+        ' 
+        ' btnback
+        ' 
+        btnback.Location = New Point(261, 292)
+        btnback.Name = "btnback"
+        btnback.Size = New Size(100, 35)
+        btnback.TabIndex = 13
+        btnback.Text = "Back"
+        btnback.UseVisualStyleBackColor = True
+        ' 
+        ' lstTasks
+        ' 
+        lstTasks.FormattingEnabled = True
+        lstTasks.Location = New Point(432, 80)
+        lstTasks.Name = "lstTasks"
+        lstTasks.Size = New Size(350, 229)
+        lstTasks.TabIndex = 14
+        ' 
+        ' Tasks
+        ' 
+        AutoScaleDimensions = New SizeF(10F, 25F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(778, 444)
+        Controls.Add(lstTasks)
+        Controls.Add(btnback)
+        Controls.Add(btnClear)
+        Controls.Add(btnAddTask)
+        Controls.Add(cmbStatus)
+        Controls.Add(lblStatus)
+        Controls.Add(dtpDeadline)
+        Controls.Add(Label3)
+        Controls.Add(lblDeadline)
+        Controls.Add(txtAssignedTo)
+        Controls.Add(lblAssignedTo)
+        Controls.Add(txtTaskName)
+        Controls.Add(Label2)
+        Controls.Add(taskname)
+        Controls.Add(title)
+        Name = "Tasks"
+        StartPosition = FormStartPosition.CenterScreen
+        Text = "Manage task"
+        ResumeLayout(False)
+        PerformLayout()
+    End Sub
+
+    Friend WithEvents title As Label
+    Friend WithEvents taskname As Label
+    Friend WithEvents Label2 As Label
+    Friend WithEvents txtTaskName As TextBox
+    Friend WithEvents lblAssignedTo As Label
+    Friend WithEvents txtAssignedTo As TextBox
+    Friend WithEvents lblDeadline As Label
+    Friend WithEvents Label3 As Label
+    Friend WithEvents dtpDeadline As DateTimePicker
+    Friend WithEvents lblStatus As Label
+    Friend WithEvents cmbStatus As ComboBox
+    Friend WithEvents btnAddTask As Button
+    Friend WithEvents btnClear As Button
+    Friend WithEvents btnback As Button
+    Friend WithEvents lstTasks As ListBox
+End Class
