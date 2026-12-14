@@ -62,7 +62,6 @@ Partial Class Members
         txtMemberName.Name = "txtMemberName"
         txtMemberName.Size = New Size(150, 31)
         txtMemberName.TabIndex = 2
-        txtMemberName.Text = "leave empty"
         ' 
         ' lblRegistration
         ' 
@@ -79,7 +78,6 @@ Partial Class Members
         txtRegistration.Name = "txtRegistration"
         txtRegistration.Size = New Size(150, 31)
         txtRegistration.TabIndex = 4
-        txtRegistration.Text = "leave empty"
         ' 
         ' lblEmail
         ' 
@@ -96,7 +94,6 @@ Partial Class Members
         txtEmail.Name = "txtEmail"
         txtEmail.Size = New Size(150, 31)
         txtEmail.TabIndex = 6
-        txtEmail.Text = "leave empty"
         ' 
         ' lblRole
         ' 
@@ -111,7 +108,7 @@ Partial Class Members
         ' 
         cmbRole.DropDownStyle = ComboBoxStyle.DropDownList
         cmbRole.FormattingEnabled = True
-        cmbRole.Items.AddRange(New Object() {"Project Manager", "", "Developer", "", "Designer", "", "Tester", "", "Team Leader", "", "Member"})
+        cmbRole.Items.AddRange(New Object() {"Project Manager", "Developer", "Designer", "Tester", "Team Leader", "Member"})
         cmbRole.Location = New Point(109, 196)
         cmbRole.Name = "cmbRole"
         cmbRole.Size = New Size(182, 33)

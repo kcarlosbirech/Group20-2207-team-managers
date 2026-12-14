@@ -23,6 +23,8 @@ Partial Class Dashboard
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         title = New Label()
+        lblTaskSummary = New Label()
+        progressTaskCompletion = New ProgressBar()
         btnmembers = New Button()
         btntask = New Button()
         btnprojects = New Button()
@@ -41,6 +43,22 @@ Partial Class Dashboard
         title.TabIndex = 0
         title.Text = "TEAM PROJECT MANAGEMENT SYSTEM"
         ' 
+        ' lblTaskSummary
+        '
+        lblTaskSummary.AutoSize = True
+        lblTaskSummary.Location = New Point(64, 370)
+        lblTaskSummary.Name = "lblTaskSummary"
+        lblTaskSummary.Size = New Size(345, 25)
+        lblTaskSummary.TabIndex = 7
+        lblTaskSummary.Text = "Tasks: 0 total  |  0 in progress  |  0 completed  |  0 overdue"
+        '
+        ' progressTaskCompletion
+        '
+        progressTaskCompletion.Location = New Point(64, 400)
+        progressTaskCompletion.Name = "progressTaskCompletion"
+        progressTaskCompletion.Size = New Size(595, 23)
+        progressTaskCompletion.TabIndex = 8
+        '
         ' btnmembers
         ' 
         btnmembers.BackColor = Color.LightBlue
@@ -113,6 +131,8 @@ Partial Class Dashboard
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.White
         ClientSize = New Size(800, 450)
+        Controls.Add(progressTaskCompletion)
+        Controls.Add(lblTaskSummary)
         Controls.Add(btnlogout)
         Controls.Add(btnreports)
         Controls.Add(btndeadlines)
@@ -129,6 +149,8 @@ Partial Class Dashboard
     End Sub
 
     Friend WithEvents title As Label
+    Friend WithEvents lblTaskSummary As Label
+    Friend WithEvents progressTaskCompletion As ProgressBar
     Friend WithEvents btnmembers As Button
     Friend WithEvents btntask As Button
     Friend WithEvents btnprojects As Button
