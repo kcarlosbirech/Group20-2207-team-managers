@@ -30,6 +30,8 @@ The application uses `TeamProjectManagement.db` in the application startup direc
 
 Keep the database file in a safe location and back it up regularly. Build output and local database files should not be committed as application source.
 
-## Notes
+## Authentication
 
-The current login is a development/demo implementation. It uses hard-coded credentials and is not suitable for production use; replace it with secure authentication before deploying the application.
+On first launch, create the initial administrator account from the login form. Usernames must be 3–64 characters and passwords must be at least 12 characters. Passwords are stored as PBKDF2-SHA256 hashes with per-account random salts; the application does not ship with default credentials. Existing installations must create an administrator account on the next launch because the old demo credentials are no longer accepted.
+
+This is local authentication for the desktop application. Protect the computer and database file with appropriate operating-system permissions, and use an established identity provider if the application is later made network-accessible.
