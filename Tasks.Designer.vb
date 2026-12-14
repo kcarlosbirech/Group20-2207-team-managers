@@ -26,6 +26,8 @@ Partial Class Tasks
         taskname = New Label()
         Label2 = New Label()
         txtTaskName = New TextBox()
+        lblProject = New Label()
+        cmbProject = New ComboBox()
         lblAssignedTo = New Label()
         cmbAssignedTo = New ComboBox()
         lblDeadline = New Label()
@@ -77,10 +79,28 @@ Partial Class Tasks
         txtTaskName.Size = New Size(250, 31)
         txtTaskName.TabIndex = 3
         ' 
+        ' lblProject
+        '
+        lblProject.AutoSize = True
+        lblProject.Location = New Point(-1, 137)
+        lblProject.Name = "lblProject"
+        lblProject.Size = New Size(72, 25)
+        lblProject.TabIndex = 4
+        lblProject.Text = "Project:"
+        '
+        ' cmbProject
+        '
+        cmbProject.DropDownStyle = ComboBoxStyle.DropDownList
+        cmbProject.FormattingEnabled = True
+        cmbProject.Location = New Point(130, 133)
+        cmbProject.Name = "cmbProject"
+        cmbProject.Size = New Size(250, 33)
+        cmbProject.TabIndex = 5
+        '
         ' lblAssignedTo
-        ' 
+        '
         lblAssignedTo.AutoSize = True
-        lblAssignedTo.Location = New Point(-1, 152)
+        lblAssignedTo.Location = New Point(-1, 182)
         lblAssignedTo.Name = "lblAssignedTo"
         lblAssignedTo.Size = New Size(112, 25)
         lblAssignedTo.TabIndex = 4
@@ -90,15 +110,15 @@ Partial Class Tasks
         ' 
         cmbAssignedTo.DropDownStyle = ComboBoxStyle.DropDownList
         cmbAssignedTo.FormattingEnabled = True
-        cmbAssignedTo.Location = New Point(130, 146)
+        cmbAssignedTo.Location = New Point(130, 177)
         cmbAssignedTo.Name = "cmbAssignedTo"
         cmbAssignedTo.Size = New Size(250, 33)
-        cmbAssignedTo.TabIndex = 5
+        cmbAssignedTo.TabIndex = 6
         ' 
         ' lblDeadline
         ' 
         lblDeadline.AutoSize = True
-        lblDeadline.Location = New Point(-1, 196)
+        lblDeadline.Location = New Point(-1, 220)
         lblDeadline.Name = "lblDeadline"
         lblDeadline.Size = New Size(81, 25)
         lblDeadline.TabIndex = 6
@@ -115,7 +135,7 @@ Partial Class Tasks
         ' dtpDeadline
         ' 
         dtpDeadline.Format = DateTimePickerFormat.Short
-        dtpDeadline.Location = New Point(126, 196)
+        dtpDeadline.Location = New Point(126, 220)
         dtpDeadline.Name = "dtpDeadline"
         dtpDeadline.Size = New Size(300, 31)
         dtpDeadline.TabIndex = 8
@@ -123,7 +143,7 @@ Partial Class Tasks
         ' lblStatus
         ' 
         lblStatus.AutoSize = True
-        lblStatus.Location = New Point(-1, 246)
+        lblStatus.Location = New Point(-1, 265)
         lblStatus.Name = "lblStatus"
         lblStatus.Size = New Size(102, 25)
         lblStatus.TabIndex = 9
@@ -135,14 +155,14 @@ Partial Class Tasks
         cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList
         cmbStatus.FormattingEnabled = True
         cmbStatus.Items.AddRange(New Object() {"Not Started", "In Progress", "Completed"})
-        cmbStatus.Location = New Point(130, 246)
+        cmbStatus.Location = New Point(130, 265)
         cmbStatus.Name = "cmbStatus"
         cmbStatus.Size = New Size(180, 33)
         cmbStatus.TabIndex = 10
         ' 
         ' btnAddTask
         ' 
-        btnAddTask.Location = New Point(-1, 292)
+        btnAddTask.Location = New Point(-1, 310)
         btnAddTask.Name = "btnAddTask"
         btnAddTask.Size = New Size(120, 35)
         btnAddTask.TabIndex = 11
@@ -151,7 +171,7 @@ Partial Class Tasks
         ' 
         ' btnUpdateTask
         ' 
-        btnUpdateTask.Location = New Point(139, 292)
+        btnUpdateTask.Location = New Point(139, 310)
         btnUpdateTask.Name = "btnUpdateTask"
         btnUpdateTask.Size = New Size(112, 35)
         btnUpdateTask.TabIndex = 12
@@ -160,7 +180,7 @@ Partial Class Tasks
         '
         ' btnClear
         '
-        btnClear.Location = New Point(261, 292)
+        btnClear.Location = New Point(261, 310)
         btnClear.Name = "btnClear"
         btnClear.Size = New Size(100, 35)
         btnClear.TabIndex = 13
@@ -169,7 +189,7 @@ Partial Class Tasks
         ' 
         ' btnback
         ' 
-        btnback.Location = New Point(139, 335)
+        btnback.Location = New Point(139, 353)
         btnback.Name = "btnback"
         btnback.Size = New Size(100, 35)
         btnback.TabIndex = 14
@@ -207,6 +227,7 @@ Partial Class Tasks
         ' 
         lstTasks.DrawMode = DrawMode.OwnerDrawFixed
         lstTasks.FormattingEnabled = True
+        lstTasks.HorizontalScrollbar = True
         lstTasks.ItemHeight = 23
         lstTasks.Location = New Point(432, 80)
         lstTasks.Name = "lstTasks"
@@ -232,6 +253,8 @@ Partial Class Tasks
         Controls.Add(Label3)
         Controls.Add(lblDeadline)
         Controls.Add(cmbAssignedTo)
+        Controls.Add(cmbProject)
+        Controls.Add(lblProject)
         Controls.Add(lblAssignedTo)
         Controls.Add(txtTaskName)
         Controls.Add(Label2)
@@ -248,6 +271,8 @@ Partial Class Tasks
     Friend WithEvents taskname As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents txtTaskName As TextBox
+    Friend WithEvents lblProject As Label
+    Friend WithEvents cmbProject As ComboBox
     Friend WithEvents lblAssignedTo As Label
     Friend WithEvents cmbAssignedTo As ComboBox
     Friend WithEvents lblDeadline As Label

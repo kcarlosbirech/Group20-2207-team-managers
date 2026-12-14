@@ -7,10 +7,24 @@ Public Class Tasks
     Private ReadOnly taskDeadlines As New List(Of Date?)
     Private ReadOnly taskStatuses As New List(Of String)
 
+    Private Class ProjectChoice
+        Public Property Id As Integer
+        Public Property Name As String
+
+        Public Overrides Function ToString() As String
+            Return Name
+        End Function
+    End Class
+
     Private Sub btnAddTask_Click(sender As Object, e As EventArgs) Handles btnAddTask.Click
 
         If txtTaskName.Text.Trim() = "" Then
             MessageBox.Show("Please enter the task name.")
+            Return
+        End If
+
+        If cmbProject.SelectedItem Is Nothing Then
+            MessageBox.Show("Please select a project. Add a project before creating tasks.")
             Return
         End If
 
@@ -28,13 +42,15 @@ Public Class Tasks
             Using connection As SqliteConnection = Database.GetConnection()
                 connection.Open()
 
-                Dim query As String = "INSERT INTO Tasks (TaskName, AssignedTo, Deadline, Status) VALUES (@name, @assigned, @deadline, @status)"
+                Dim query As String = "INSERT INTO Tasks (TaskName, AssignedTo, Deadline, Status, ProjectId) VALUES (@name, @assigned, @deadline, @status, @projectId)"
+                Dim selectedProject As ProjectChoice = DirectCast(cmbProject.SelectedItem, ProjectChoice)
 
                 Using command As New SqliteCommand(query, connection)
                     command.Parameters.AddWithValue("@name", txtTaskName.Text.Trim())
                     command.Parameters.AddWithValue("@assigned", cmbAssignedTo.Text)
                     command.Parameters.AddWithValue("@deadline", dtpDeadline.Value.ToShortDateString())
                     command.Parameters.AddWithValue("@status", cmbStatus.Text)
+                    command.Parameters.AddWithValue("@projectId", selectedProject.Id)
                     command.ExecuteNonQuery()
                 End Using
             End Using
@@ -60,6 +76,11 @@ Public Class Tasks
             Return
         End If
 
+        If cmbProject.SelectedItem Is Nothing Then
+            MessageBox.Show("Please select a project.")
+            Return
+        End If
+
         If cmbAssignedTo.SelectedIndex = -1 Then
             MessageBox.Show("Please select a team member.")
             Return
@@ -74,13 +95,15 @@ Public Class Tasks
             Using connection As SqliteConnection = Database.GetConnection()
                 connection.Open()
 
-                Dim query As String = "UPDATE Tasks SET TaskName = @name, AssignedTo = @assigned, Deadline = @deadline, Status = @status WHERE Id = @id"
+                Dim query As String = "UPDATE Tasks SET TaskName = @name, AssignedTo = @assigned, Deadline = @deadline, Status = @status, ProjectId = @projectId WHERE Id = @id"
+                Dim selectedProject As ProjectChoice = DirectCast(cmbProject.SelectedItem, ProjectChoice)
 
                 Using command As New SqliteCommand(query, connection)
                     command.Parameters.AddWithValue("@name", txtTaskName.Text.Trim())
                     command.Parameters.AddWithValue("@assigned", cmbAssignedTo.Text)
                     command.Parameters.AddWithValue("@deadline", dtpDeadline.Value.ToShortDateString())
                     command.Parameters.AddWithValue("@status", cmbStatus.Text)
+                    command.Parameters.AddWithValue("@projectId", selectedProject.Id)
                     command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
 
                     If command.ExecuteNonQuery() = 0 Then
@@ -107,12 +130,24 @@ Public Class Tasks
             Using connection As SqliteConnection = Database.GetConnection()
                 connection.Open()
 
-                Using command As New SqliteCommand("SELECT TaskName, AssignedTo, Deadline, Status FROM Tasks WHERE Id = @id", connection)
+                Using command As New SqliteCommand("SELECT TaskName, AssignedTo, Deadline, Status, ProjectId FROM Tasks WHERE Id = @id", connection)
                     command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
 
                     Using reader As SqliteDataReader = command.ExecuteReader()
                         If reader.Read() Then
                             txtTaskName.Text = reader("TaskName").ToString()
+
+                            cmbProject.SelectedIndex = -1
+                            If Not reader.IsDBNull(reader.GetOrdinal("ProjectId")) Then
+                                Dim projectId As Integer = Convert.ToInt32(reader("ProjectId"))
+                                For index As Integer = 0 To cmbProject.Items.Count - 1
+                                    Dim project As ProjectChoice = DirectCast(cmbProject.Items(index), ProjectChoice)
+                                    If project.Id = projectId Then
+                                        cmbProject.SelectedIndex = index
+                                        Exit For
+                                    End If
+                                Next
+                            End If
 
                             Dim assignedIndex As Integer = cmbAssignedTo.FindStringExact(reader("AssignedTo").ToString())
                             cmbAssignedTo.SelectedIndex = assignedIndex
@@ -130,6 +165,31 @@ Public Class Tasks
         Catch ex As Exception
             MessageBox.Show("Unable to load the selected task: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub LoadProjects()
+        cmbProject.Items.Clear()
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Using command As New SqliteCommand("SELECT Id, ProjectName FROM Projects ORDER BY ProjectName", connection)
+                    Using reader As SqliteDataReader = command.ExecuteReader()
+                        While reader.Read()
+                            cmbProject.Items.Add(New ProjectChoice With {
+                                .Id = Convert.ToInt32(reader("Id")),
+                                .Name = reader("ProjectName").ToString()
+                            })
+                        End While
+                    End Using
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Unable to load projects: " & ex.Message)
+        End Try
+
+        cmbProject.SelectedIndex = -1
     End Sub
 
     Private Sub LoadMembers()
@@ -164,7 +224,7 @@ Public Class Tasks
             Using connection As SqliteConnection = Database.GetConnection()
                 connection.Open()
 
-                Dim query As String = "SELECT Id, TaskName, AssignedTo, Deadline, Status FROM Tasks ORDER BY Id DESC"
+                Dim query As String = "SELECT Tasks.Id, Tasks.TaskName, Tasks.AssignedTo, Tasks.Deadline, Tasks.Status, Tasks.ProjectId, Projects.ProjectName FROM Tasks LEFT JOIN Projects ON Tasks.ProjectId = Projects.Id ORDER BY Tasks.Id DESC"
 
                 Using command As New SqliteCommand(query, connection)
                     Using reader As SqliteDataReader = command.ExecuteReader()
@@ -177,7 +237,9 @@ Public Class Tasks
                             taskDeadlines.Add(If(hasDeadline, CType(deadline.Date, Date?), Nothing))
                             taskStatuses.Add(status)
 
-                            Dim task As String = reader("TaskName").ToString() & " | " &
+                            Dim projectName As String = If(reader.IsDBNull(reader.GetOrdinal("ProjectName")), "Unassigned project", reader("ProjectName").ToString())
+                            Dim task As String = projectName & " | " &
+                                                 reader("TaskName").ToString() & " | " &
                                                  reader("AssignedTo").ToString() & " | " &
                                                  reader("Deadline").ToString() & " | " &
                                                  status
@@ -313,6 +375,7 @@ Public Class Tasks
     Private Sub ClearFields()
         lstTasks.ClearSelected()
         txtTaskName.Clear()
+        cmbProject.SelectedIndex = -1
         cmbAssignedTo.SelectedIndex = -1
         cmbStatus.SelectedIndex = -1
         dtpDeadline.Value = Date.Today
@@ -323,6 +386,7 @@ Public Class Tasks
     End Sub
 
     Private Sub Tasks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        LoadProjects()
         LoadMembers()
         LoadTasks()
     End Sub
