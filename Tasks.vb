@@ -4,6 +4,8 @@ Imports Microsoft.Data.Sqlite
 Public Class Tasks
 
     Private ReadOnly taskIds As New List(Of Integer)
+    Private ReadOnly taskDeadlines As New List(Of Date?)
+    Private ReadOnly taskStatuses As New List(Of String)
 
     Private Sub btnAddTask_Click(sender As Object, e As EventArgs) Handles btnAddTask.Click
 
@@ -155,6 +157,8 @@ Public Class Tasks
     Private Sub LoadTasks()
         lstTasks.Items.Clear()
         taskIds.Clear()
+        taskDeadlines.Clear()
+        taskStatuses.Clear()
 
         Try
             Using connection As SqliteConnection = Database.GetConnection()
@@ -167,10 +171,20 @@ Public Class Tasks
                         While reader.Read()
                             taskIds.Add(Convert.ToInt32(reader("Id")))
 
+                            Dim deadline As Date
+                            Dim hasDeadline As Boolean = Date.TryParse(reader("Deadline").ToString(), deadline)
+                            Dim status As String = reader("Status").ToString()
+                            taskDeadlines.Add(If(hasDeadline, CType(deadline.Date, Date?), Nothing))
+                            taskStatuses.Add(status)
+
                             Dim task As String = reader("TaskName").ToString() & " | " &
                                                  reader("AssignedTo").ToString() & " | " &
                                                  reader("Deadline").ToString() & " | " &
-                                                 reader("Status").ToString()
+                                                 status
+
+                            If IsOverdue(lstTasks.Items.Count) Then
+                                task = "[OVERDUE] " & task
+                            End If
 
                             lstTasks.Items.Add(task)
                         End While
@@ -180,6 +194,34 @@ Public Class Tasks
         Catch ex As Exception
             MessageBox.Show("Unable to load tasks: " & ex.Message)
         End Try
+    End Sub
+
+    Private Function IsOverdue(index As Integer) As Boolean
+        Return index >= 0 AndAlso index < taskDeadlines.Count AndAlso
+               taskDeadlines(index).HasValue AndAlso
+               taskDeadlines(index).Value < Date.Today AndAlso
+               Not String.Equals(taskStatuses(index), "Completed", StringComparison.OrdinalIgnoreCase)
+    End Function
+
+    Private Sub lstTasks_DrawItem(sender As Object, e As DrawItemEventArgs) Handles lstTasks.DrawItem
+        e.DrawBackground()
+
+        If e.Index < 0 OrElse e.Index >= lstTasks.Items.Count Then
+            Return
+        End If
+
+        Dim textColor As Color = lstTasks.ForeColor
+        If (e.State And DrawItemState.Selected) = DrawItemState.Selected Then
+            textColor = SystemColors.HighlightText
+        ElseIf IsOverdue(e.Index) Then
+            textColor = Color.Firebrick
+        End If
+
+        Using textBrush As New SolidBrush(textColor)
+            e.Graphics.DrawString(lstTasks.Items(e.Index).ToString(), e.Font, textBrush, e.Bounds)
+        End Using
+
+        e.DrawFocusRectangle()
     End Sub
 
     Private Sub btnDeleteTask_Click(sender As Object, e As EventArgs) Handles btnDeleteTask.Click

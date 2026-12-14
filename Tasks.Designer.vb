@@ -205,7 +205,9 @@ Partial Class Tasks
         '
         ' lstTasks
         ' 
+        lstTasks.DrawMode = DrawMode.OwnerDrawFixed
         lstTasks.FormattingEnabled = True
+        lstTasks.ItemHeight = 23
         lstTasks.Location = New Point(432, 80)
         lstTasks.Name = "lstTasks"
         lstTasks.Size = New Size(350, 229)
