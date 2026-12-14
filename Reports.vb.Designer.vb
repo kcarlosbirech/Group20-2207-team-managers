@@ -30,6 +30,7 @@ Partial Class Reports
         lblCompletedTasks = New Label()
         lblMemberSummary = New Label()
         lblTotalMembers = New Label()
+        dgvProjectProgress = New DataGridView()
         btnRefresh = New Button()
         btnBack = New Button()
         SuspendLayout()
@@ -110,12 +111,26 @@ Partial Class Reports
         lblTotalMembers.TabIndex = 7
         lblTotalMembers.Text = "Total Team Members: 0"
         ' 
+        ' dgvProjectProgress
+        '
+        dgvProjectProgress.AllowUserToAddRows = False
+        dgvProjectProgress.AllowUserToDeleteRows = False
+        dgvProjectProgress.AllowUserToResizeRows = False
+        dgvProjectProgress.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None
+        dgvProjectProgress.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        dgvProjectProgress.Location = New Point(360, 80)
+        dgvProjectProgress.Name = "dgvProjectProgress"
+        dgvProjectProgress.ReadOnly = True
+        dgvProjectProgress.RowHeadersVisible = False
+        dgvProjectProgress.Size = New Size(520, 275)
+        dgvProjectProgress.TabIndex = 8
+        '
         ' btnRefresh
         ' 
         btnRefresh.Location = New Point(30, 369)
         btnRefresh.Name = "btnRefresh"
         btnRefresh.Size = New Size(112, 34)
-        btnRefresh.TabIndex = 8
+        btnRefresh.TabIndex = 9
         btnRefresh.Text = "Refresh Report"
         btnRefresh.UseVisualStyleBackColor = True
         ' 
@@ -124,7 +139,7 @@ Partial Class Reports
         btnBack.Location = New Point(157, 369)
         btnBack.Name = "btnBack"
         btnBack.Size = New Size(112, 34)
-        btnBack.TabIndex = 9
+        btnBack.TabIndex = 10
         btnBack.Text = "Back"
         btnBack.UseVisualStyleBackColor = True
         ' 
@@ -132,7 +147,8 @@ Partial Class Reports
         ' 
         AutoScaleDimensions = New SizeF(10F, 25F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(778, 444)
+        ClientSize = New Size(900, 444)
+        Controls.Add(dgvProjectProgress)
         Controls.Add(btnBack)
         Controls.Add(btnRefresh)
         Controls.Add(lblTotalMembers)
@@ -158,6 +174,7 @@ Partial Class Reports
     Friend WithEvents lblCompletedTasks As Label
     Friend WithEvents lblMemberSummary As Label
     Friend WithEvents lblTotalMembers As Label
+    Friend WithEvents dgvProjectProgress As DataGridView
     Friend WithEvents btnRefresh As Button
     Friend WithEvents btnBack As Button
 End Class
