@@ -27,6 +27,8 @@ Partial Class Form1
         txtusername = New TextBox()
         password = New Label()
         txtpassword = New TextBox()
+        lblConfirmPassword = New Label()
+        txtconfirmPassword = New TextBox()
         btnlogin = New Button()
         btnexit = New Button()
         SuspendLayout()
@@ -56,7 +58,6 @@ Partial Class Form1
         txtusername.Name = "txtusername"
         txtusername.Size = New Size(137, 31)
         txtusername.TabIndex = 3
-        txtusername.Text = "admin"
         ' 
         ' password
         ' 
@@ -74,24 +75,42 @@ Partial Class Form1
         txtpassword.Size = New Size(150, 31)
         txtpassword.TabIndex = 5
         txtpassword.Tag = ""
-        txtpassword.Text = "1234"
         txtpassword.UseSystemPasswordChar = True
         ' 
+        ' lblConfirmPassword
+        '
+        lblConfirmPassword.AutoSize = True
+        lblConfirmPassword.Location = New Point(50, 215)
+        lblConfirmPassword.Name = "lblConfirmPassword"
+        lblConfirmPassword.Size = New Size(148, 25)
+        lblConfirmPassword.TabIndex = 6
+        lblConfirmPassword.Text = "Confirm password:"
+        lblConfirmPassword.Visible = False
+        '
+        ' txtconfirmPassword
+        '
+        txtconfirmPassword.Location = New Point(205, 215)
+        txtconfirmPassword.Name = "txtconfirmPassword"
+        txtconfirmPassword.Size = New Size(150, 31)
+        txtconfirmPassword.TabIndex = 7
+        txtconfirmPassword.UseSystemPasswordChar = True
+        txtconfirmPassword.Visible = False
+        '
         ' btnlogin
-        ' 
-        btnlogin.Location = New Point(41, 231)
+        '
+        btnlogin.Location = New Point(41, 275)
         btnlogin.Name = "btnlogin"
-        btnlogin.Size = New Size(112, 34)
-        btnlogin.TabIndex = 7
-        btnlogin.Text = "login"
+        btnlogin.Size = New Size(160, 34)
+        btnlogin.TabIndex = 8
+        btnlogin.Text = "Login"
         btnlogin.UseVisualStyleBackColor = True
         ' 
         ' btnexit
         ' 
-        btnexit.Location = New Point(170, 231)
+        btnexit.Location = New Point(220, 275)
         btnexit.Name = "btnexit"
         btnexit.Size = New Size(112, 34)
-        btnexit.TabIndex = 8
+        btnexit.TabIndex = 9
         btnexit.Text = "exit"
         btnexit.UseVisualStyleBackColor = True
         ' 
@@ -103,6 +122,8 @@ Partial Class Form1
         ClientSize = New Size(828, 494)
         Controls.Add(btnexit)
         Controls.Add(btnlogin)
+        Controls.Add(txtconfirmPassword)
+        Controls.Add(lblConfirmPassword)
         Controls.Add(txtpassword)
         Controls.Add(password)
         Controls.Add(txtusername)
@@ -122,6 +143,8 @@ Partial Class Form1
     Friend WithEvents txtusername As TextBox
     Friend WithEvents password As Label
     Friend WithEvents txtpassword As TextBox
+    Friend WithEvents lblConfirmPassword As Label
+    Friend WithEvents txtconfirmPassword As TextBox
     Friend WithEvents btnlogin As Button
     Friend WithEvents btnexit As Button
 

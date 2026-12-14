@@ -16,19 +16,8 @@ A Windows desktop application built with C# and .NET 10 to help teams organize p
 
 \## How to Run
 
-1\. Clone the repository.
+## Authentication
 
-2\. Open the solution file in Visual Studio.
+On first launch, create the initial administrator account from the login form. Usernames must be 3–64 characters and passwords must be at least 12 characters. Passwords are stored as PBKDF2-SHA256 hashes with per-account random salts; the application does not ship with default credentials. Existing installations must create an administrator account on the next launch because the old demo credentials are no longer accepted.
 
-3\. Press F5 to build and run the app.
-
-
-
-\## Team Rules
-
-\* Do not commit directly to main.
-
-\* Create a new branch for each feature and open a Pull Request.
-
-\*
-
+This is local authentication for the desktop application. Protect the computer and database file with appropriate operating-system permissions, and use an established identity provider if the application is later made network-accessible.
