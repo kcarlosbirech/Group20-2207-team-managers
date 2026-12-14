@@ -38,13 +38,14 @@ Partial Class Tasks
         btnClear = New Button()
         btnback = New Button()
         btnMarkComplete = New Button()
+        btnDeleteTask = New Button()
         lstTasks = New ListBox()
         SuspendLayout()
         ' 
         ' title
         ' 
         title.AutoSize = True
-        title.Font = New Font("Arial", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        title.Font = New Font("Arial", 18.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         title.Location = New Point(38, 38)
         title.Name = "title"
         title.Size = New Size(305, 43)
@@ -183,6 +184,15 @@ Partial Class Tasks
         btnMarkComplete.Text = "Mark Complete"
         btnMarkComplete.UseVisualStyleBackColor = True
         ' 
+        ' btnDeleteTask
+        '
+        btnDeleteTask.Location = New Point(618, 320)
+        btnDeleteTask.Name = "btnDeleteTask"
+        btnDeleteTask.Size = New Size(160, 35)
+        btnDeleteTask.TabIndex = 16
+        btnDeleteTask.Text = "Delete Task"
+        btnDeleteTask.UseVisualStyleBackColor = True
+        '
         ' lstTasks
         ' 
         lstTasks.FormattingEnabled = True
@@ -193,9 +203,10 @@ Partial Class Tasks
         ' 
         ' Tasks
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
+        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(778, 444)
+        Controls.Add(btnDeleteTask)
         Controls.Add(btnMarkComplete)
         Controls.Add(lstTasks)
         Controls.Add(btnback)
@@ -236,5 +247,6 @@ Partial Class Tasks
     Friend WithEvents btnClear As Button
     Friend WithEvents btnback As Button
     Friend WithEvents btnMarkComplete As Button
+    Friend WithEvents btnDeleteTask As Button
     Friend WithEvents lstTasks As ListBox
 End Class

@@ -182,8 +182,43 @@ Public Class Tasks
         End Try
     End Sub
 
+    Private Sub btnDeleteTask_Click(sender As Object, e As EventArgs) Handles btnDeleteTask.Click
+        If lstTasks.SelectedIndex < 0 OrElse lstTasks.SelectedIndex >= taskIds.Count Then
+            MessageBox.Show("Select a task to delete.")
+            Return
+        End If
+
+        If MessageBox.Show("Are you sure you want to delete the selected task?",
+                           "Confirm Delete",
+                           MessageBoxButtons.YesNo,
+                           MessageBoxIcon.Warning) <> DialogResult.Yes Then
+            Return
+        End If
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Using command As New SqliteCommand("DELETE FROM Tasks WHERE Id = @id", connection)
+                    command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
+
+                    If command.ExecuteNonQuery() = 0 Then
+                        MessageBox.Show("The selected task could not be found.")
+                        Return
+                    End If
+                End Using
+            End Using
+
+            ClearFields()
+            LoadTasks()
+            MessageBox.Show("Task deleted successfully.")
+        Catch ex As Exception
+            MessageBox.Show("Unable to delete the task: " & ex.Message)
+        End Try
+    End Sub
+
     Private Sub btnMarkComplete_Click(sender As Object, e As EventArgs) Handles btnMarkComplete.Click
-        If lstTasks.SelectedIndex < 0 Then
+        If lstTasks.SelectedIndex < 0 OrElse lstTasks.SelectedIndex >= taskIds.Count Then
             MessageBox.Show("Select a task to mark as complete.")
             Return
         End If
