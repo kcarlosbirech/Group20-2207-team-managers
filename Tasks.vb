@@ -47,6 +47,89 @@ Public Class Tasks
 
     End Sub
 
+    Private Sub btnUpdateTask_Click(sender As Object, e As EventArgs) Handles btnUpdateTask.Click
+        If lstTasks.SelectedIndex < 0 OrElse lstTasks.SelectedIndex >= taskIds.Count Then
+            MessageBox.Show("Select a task to update.")
+            Return
+        End If
+
+        If txtTaskName.Text.Trim() = "" Then
+            MessageBox.Show("Please enter the task name.")
+            Return
+        End If
+
+        If cmbAssignedTo.SelectedIndex = -1 Then
+            MessageBox.Show("Please select a team member.")
+            Return
+        End If
+
+        If cmbStatus.SelectedIndex = -1 Then
+            MessageBox.Show("Please select the task status.")
+            Return
+        End If
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Dim query As String = "UPDATE Tasks SET TaskName = @name, AssignedTo = @assigned, Deadline = @deadline, Status = @status WHERE Id = @id"
+
+                Using command As New SqliteCommand(query, connection)
+                    command.Parameters.AddWithValue("@name", txtTaskName.Text.Trim())
+                    command.Parameters.AddWithValue("@assigned", cmbAssignedTo.Text)
+                    command.Parameters.AddWithValue("@deadline", dtpDeadline.Value.ToShortDateString())
+                    command.Parameters.AddWithValue("@status", cmbStatus.Text)
+                    command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
+
+                    If command.ExecuteNonQuery() = 0 Then
+                        MessageBox.Show("The selected task could not be found.")
+                        Return
+                    End If
+                End Using
+            End Using
+
+            MessageBox.Show("Task updated successfully!")
+            ClearFields()
+            LoadTasks()
+        Catch ex As Exception
+            MessageBox.Show("Unable to update the task: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub lstTasks_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lstTasks.SelectedIndexChanged
+        If lstTasks.SelectedIndex < 0 OrElse lstTasks.SelectedIndex >= taskIds.Count Then
+            Return
+        End If
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Using command As New SqliteCommand("SELECT TaskName, AssignedTo, Deadline, Status FROM Tasks WHERE Id = @id", connection)
+                    command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
+
+                    Using reader As SqliteDataReader = command.ExecuteReader()
+                        If reader.Read() Then
+                            txtTaskName.Text = reader("TaskName").ToString()
+
+                            Dim assignedIndex As Integer = cmbAssignedTo.FindStringExact(reader("AssignedTo").ToString())
+                            cmbAssignedTo.SelectedIndex = assignedIndex
+
+                            cmbStatus.SelectedIndex = cmbStatus.FindStringExact(reader("Status").ToString())
+
+                            Dim deadline As Date
+                            If Date.TryParse(reader("Deadline").ToString(), deadline) Then
+                                dtpDeadline.Value = deadline
+                            End If
+                        End If
+                    End Using
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Unable to load the selected task: " & ex.Message)
+        End Try
+    End Sub
+
     Private Sub LoadMembers()
         cmbAssignedTo.Items.Clear()
 
@@ -132,6 +215,7 @@ Public Class Tasks
     End Sub
 
     Private Sub ClearFields()
+        lstTasks.ClearSelected()
         txtTaskName.Clear()
         cmbAssignedTo.SelectedIndex = -1
         cmbStatus.SelectedIndex = -1

@@ -34,6 +34,7 @@ Partial Class Tasks
         lblStatus = New Label()
         cmbStatus = New ComboBox()
         btnAddTask = New Button()
+        btnUpdateTask = New Button()
         btnClear = New Button()
         btnback = New Button()
         btnMarkComplete = New Button()
@@ -73,7 +74,6 @@ Partial Class Tasks
         txtTaskName.Name = "txtTaskName"
         txtTaskName.Size = New Size(250, 31)
         txtTaskName.TabIndex = 3
-        txtTaskName.Text = "Leave empty"
         ' 
         ' lblAssignedTo
         ' 
@@ -147,21 +147,30 @@ Partial Class Tasks
         btnAddTask.Text = "Add Task"
         btnAddTask.UseVisualStyleBackColor = True
         ' 
-        ' btnClear
+        ' btnUpdateTask
         ' 
-        btnClear.Location = New Point(139, 292)
+        btnUpdateTask.Location = New Point(139, 292)
+        btnUpdateTask.Name = "btnUpdateTask"
+        btnUpdateTask.Size = New Size(112, 35)
+        btnUpdateTask.TabIndex = 12
+        btnUpdateTask.Text = "Update Task"
+        btnUpdateTask.UseVisualStyleBackColor = True
+        '
+        ' btnClear
+        '
+        btnClear.Location = New Point(261, 292)
         btnClear.Name = "btnClear"
         btnClear.Size = New Size(100, 35)
-        btnClear.TabIndex = 12
+        btnClear.TabIndex = 13
         btnClear.Text = "Clear"
         btnClear.UseVisualStyleBackColor = True
         ' 
         ' btnback
         ' 
-        btnback.Location = New Point(261, 292)
+        btnback.Location = New Point(139, 335)
         btnback.Name = "btnback"
         btnback.Size = New Size(100, 35)
-        btnback.TabIndex = 13
+        btnback.TabIndex = 14
         btnback.Text = "Back"
         btnback.UseVisualStyleBackColor = True
         ' 
@@ -191,6 +200,7 @@ Partial Class Tasks
         Controls.Add(lstTasks)
         Controls.Add(btnback)
         Controls.Add(btnClear)
+        Controls.Add(btnUpdateTask)
         Controls.Add(btnAddTask)
         Controls.Add(cmbStatus)
         Controls.Add(lblStatus)
@@ -222,6 +232,7 @@ Partial Class Tasks
     Friend WithEvents lblStatus As Label
     Friend WithEvents cmbStatus As ComboBox
     Friend WithEvents btnAddTask As Button
+    Friend WithEvents btnUpdateTask As Button
     Friend WithEvents btnClear As Button
     Friend WithEvents btnback As Button
     Friend WithEvents btnMarkComplete As Button
