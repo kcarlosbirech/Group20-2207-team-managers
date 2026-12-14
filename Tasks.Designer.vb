@@ -27,7 +27,7 @@ Partial Class Tasks
         Label2 = New Label()
         txtTaskName = New TextBox()
         lblAssignedTo = New Label()
-        txtAssignedTo = New TextBox()
+        cmbAssignedTo = New ComboBox()
         lblDeadline = New Label()
         Label3 = New Label()
         dtpDeadline = New DateTimePicker()
@@ -36,6 +36,7 @@ Partial Class Tasks
         btnAddTask = New Button()
         btnClear = New Button()
         btnback = New Button()
+        btnMarkComplete = New Button()
         lstTasks = New ListBox()
         SuspendLayout()
         ' 
@@ -83,13 +84,14 @@ Partial Class Tasks
         lblAssignedTo.TabIndex = 4
         lblAssignedTo.Text = "Assigned To:"
         ' 
-        ' txtAssignedTo
+        ' cmbAssignedTo
         ' 
-        txtAssignedTo.Location = New Point(130, 146)
-        txtAssignedTo.Name = "txtAssignedTo"
-        txtAssignedTo.Size = New Size(250, 31)
-        txtAssignedTo.TabIndex = 5
-        txtAssignedTo.Text = "Leave empty"
+        cmbAssignedTo.DropDownStyle = ComboBoxStyle.DropDownList
+        cmbAssignedTo.FormattingEnabled = True
+        cmbAssignedTo.Location = New Point(130, 146)
+        cmbAssignedTo.Name = "cmbAssignedTo"
+        cmbAssignedTo.Size = New Size(250, 33)
+        cmbAssignedTo.TabIndex = 5
         ' 
         ' lblDeadline
         ' 
@@ -130,7 +132,7 @@ Partial Class Tasks
         cmbStatus.AllowDrop = True
         cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList
         cmbStatus.FormattingEnabled = True
-        cmbStatus.Items.AddRange(New Object() {"Not Started", "", "In Progress", "", "Completed"})
+        cmbStatus.Items.AddRange(New Object() {"Not Started", "In Progress", "Completed"})
         cmbStatus.Location = New Point(130, 246)
         cmbStatus.Name = "cmbStatus"
         cmbStatus.Size = New Size(180, 33)
@@ -163,19 +165,29 @@ Partial Class Tasks
         btnback.Text = "Back"
         btnback.UseVisualStyleBackColor = True
         ' 
+        ' btnMarkComplete
+        ' 
+        btnMarkComplete.Location = New Point(432, 320)
+        btnMarkComplete.Name = "btnMarkComplete"
+        btnMarkComplete.Size = New Size(180, 35)
+        btnMarkComplete.TabIndex = 14
+        btnMarkComplete.Text = "Mark Complete"
+        btnMarkComplete.UseVisualStyleBackColor = True
+        ' 
         ' lstTasks
         ' 
         lstTasks.FormattingEnabled = True
         lstTasks.Location = New Point(432, 80)
         lstTasks.Name = "lstTasks"
         lstTasks.Size = New Size(350, 229)
-        lstTasks.TabIndex = 14
+        lstTasks.TabIndex = 15
         ' 
         ' Tasks
         ' 
         AutoScaleDimensions = New SizeF(10F, 25F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(778, 444)
+        Controls.Add(btnMarkComplete)
         Controls.Add(lstTasks)
         Controls.Add(btnback)
         Controls.Add(btnClear)
@@ -185,7 +197,7 @@ Partial Class Tasks
         Controls.Add(dtpDeadline)
         Controls.Add(Label3)
         Controls.Add(lblDeadline)
-        Controls.Add(txtAssignedTo)
+        Controls.Add(cmbAssignedTo)
         Controls.Add(lblAssignedTo)
         Controls.Add(txtTaskName)
         Controls.Add(Label2)
@@ -203,7 +215,7 @@ Partial Class Tasks
     Friend WithEvents Label2 As Label
     Friend WithEvents txtTaskName As TextBox
     Friend WithEvents lblAssignedTo As Label
-    Friend WithEvents txtAssignedTo As TextBox
+    Friend WithEvents cmbAssignedTo As ComboBox
     Friend WithEvents lblDeadline As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents dtpDeadline As DateTimePicker
@@ -212,5 +224,6 @@ Partial Class Tasks
     Friend WithEvents btnAddTask As Button
     Friend WithEvents btnClear As Button
     Friend WithEvents btnback As Button
+    Friend WithEvents btnMarkComplete As Button
     Friend WithEvents lstTasks As ListBox
 End Class

@@ -1,60 +1,150 @@
-﻿Public Class Tasks
+﻿
+Imports Microsoft.Data.Sqlite
+
+Public Class Tasks
+
+    Private ReadOnly taskIds As New List(Of Integer)
 
     Private Sub btnAddTask_Click(sender As Object, e As EventArgs) Handles btnAddTask.Click
 
         If txtTaskName.Text.Trim() = "" Then
             MessageBox.Show("Please enter the task name.")
-
-        ElseIf txtAssignedTo.Text.Trim() = "" Then
-            MessageBox.Show("Please enter the assigned team member.")
-
-        ElseIf cmbStatus.SelectedIndex = -1 Then
-            MessageBox.Show("Please select the task status.")
-
-        Else
-            Dim taskDetails As String = txtTaskName.Text & " | " &
-                                       txtAssignedTo.Text & " | " &
-                                       dtpDeadline.Value.ToShortDateString() & " | " &
-                                       cmbStatus.Text
-
-            ProjectData.Tasks.Add(taskDetails)
-
-            lstTasks.Items.Add(taskDetails)
-
-            MessageBox.Show("Task added successfully!")
-
-            txtTaskName.Clear()
-            txtAssignedTo.Clear()
-            cmbStatus.SelectedIndex = -1
-            dtpDeadline.Value = Date.Today
-
+            Return
         End If
 
+        If cmbAssignedTo.SelectedIndex = -1 Then
+            MessageBox.Show("Please select a team member. Add team members before assigning tasks.")
+            Return
+        End If
+
+        If cmbStatus.SelectedIndex = -1 Then
+            MessageBox.Show("Please select the task status.")
+            Return
+        End If
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Dim query As String = "INSERT INTO Tasks (TaskName, AssignedTo, Deadline, Status) VALUES (@name, @assigned, @deadline, @status)"
+
+                Using command As New SqliteCommand(query, connection)
+                    command.Parameters.AddWithValue("@name", txtTaskName.Text.Trim())
+                    command.Parameters.AddWithValue("@assigned", cmbAssignedTo.Text)
+                    command.Parameters.AddWithValue("@deadline", dtpDeadline.Value.ToShortDateString())
+                    command.Parameters.AddWithValue("@status", cmbStatus.Text)
+                    command.ExecuteNonQuery()
+                End Using
+            End Using
+
+            MessageBox.Show("Task saved successfully!")
+            ClearFields()
+            LoadTasks()
+
+        Catch ex As Exception
+            MessageBox.Show("Unable to save the task: " & ex.Message)
+        End Try
+
+    End Sub
+
+    Private Sub LoadMembers()
+        cmbAssignedTo.Items.Clear()
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Using command As New SqliteCommand("SELECT MemberName FROM Members ORDER BY MemberName", connection)
+                    Using reader As SqliteDataReader = command.ExecuteReader()
+                        While reader.Read()
+                            cmbAssignedTo.Items.Add(reader("MemberName").ToString())
+                        End While
+                    End Using
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Unable to load team members: " & ex.Message)
+        End Try
+
+        cmbAssignedTo.SelectedIndex = -1
+    End Sub
+
+    Private Sub LoadTasks()
+        lstTasks.Items.Clear()
+        taskIds.Clear()
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Dim query As String = "SELECT Id, TaskName, AssignedTo, Deadline, Status FROM Tasks ORDER BY Id DESC"
+
+                Using command As New SqliteCommand(query, connection)
+                    Using reader As SqliteDataReader = command.ExecuteReader()
+                        While reader.Read()
+                            taskIds.Add(Convert.ToInt32(reader("Id")))
+
+                            Dim task As String = reader("TaskName").ToString() & " | " &
+                                                 reader("AssignedTo").ToString() & " | " &
+                                                 reader("Deadline").ToString() & " | " &
+                                                 reader("Status").ToString()
+
+                            lstTasks.Items.Add(task)
+                        End While
+                    End Using
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Unable to load tasks: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub btnMarkComplete_Click(sender As Object, e As EventArgs) Handles btnMarkComplete.Click
+        If lstTasks.SelectedIndex < 0 Then
+            MessageBox.Show("Select a task to mark as complete.")
+            Return
+        End If
+
+        Try
+            Using connection As SqliteConnection = Database.GetConnection()
+                connection.Open()
+
+                Using command As New SqliteCommand("UPDATE Tasks SET Status = @status WHERE Id = @id", connection)
+                    command.Parameters.AddWithValue("@status", "Completed")
+                    command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
+
+                    If command.ExecuteNonQuery() = 0 Then
+                        MessageBox.Show("The selected task could not be found.")
+                        Return
+                    End If
+                End Using
+            End Using
+
+            LoadTasks()
+            MessageBox.Show("Task marked as complete.")
+        Catch ex As Exception
+            MessageBox.Show("Unable to update the task: " & ex.Message)
+        End Try
     End Sub
 
     Private Sub btnClear_Click(sender As Object, e As EventArgs) Handles btnClear.Click
+        ClearFields()
+    End Sub
 
+    Private Sub ClearFields()
         txtTaskName.Clear()
-        txtAssignedTo.Clear()
+        cmbAssignedTo.SelectedIndex = -1
         cmbStatus.SelectedIndex = -1
         dtpDeadline.Value = Date.Today
-
     End Sub
 
     Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnback.Click
-
         Me.Close()
-
     End Sub
 
     Private Sub Tasks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
-        lstTasks.Items.Clear()
-
-        For Each task As String In ProjectData.Tasks
-            lstTasks.Items.Add(task)
-        Next
-
+        LoadMembers()
+        LoadTasks()
     End Sub
 
 End Class
