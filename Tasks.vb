@@ -217,9 +217,21 @@ Public Class Tasks
         End Try
     End Sub
 
+    Private Sub btnStartTask_Click(sender As Object, e As EventArgs) Handles btnStartTask.Click
+        UpdateTaskStatus("In Progress", "Not Started", "Task started.", "Only tasks that have not started can be started.")
+    End Sub
+
     Private Sub btnMarkComplete_Click(sender As Object, e As EventArgs) Handles btnMarkComplete.Click
+        UpdateTaskStatus("Completed", "Not Started", "Task marked as complete.", "The selected task is already complete or could not be found.", allowInProgress:=True)
+    End Sub
+
+    Private Sub UpdateTaskStatus(newStatus As String,
+                                requiredStatus As String,
+                                successMessage As String,
+                                unchangedMessage As String,
+                                Optional allowInProgress As Boolean = False)
         If lstTasks.SelectedIndex < 0 OrElse lstTasks.SelectedIndex >= taskIds.Count Then
-            MessageBox.Show("Select a task to mark as complete.")
+            MessageBox.Show("Select a task first.")
             Return
         End If
 
@@ -227,21 +239,28 @@ Public Class Tasks
             Using connection As SqliteConnection = Database.GetConnection()
                 connection.Open()
 
-                Using command As New SqliteCommand("UPDATE Tasks SET Status = @status WHERE Id = @id", connection)
-                    command.Parameters.AddWithValue("@status", "Completed")
+                Dim query As String = "UPDATE Tasks SET Status = @status WHERE Id = @id AND Status = @requiredStatus"
+                If allowInProgress Then
+                    query = "UPDATE Tasks SET Status = @status WHERE Id = @id AND Status IN (@requiredStatus, 'In Progress')"
+                End If
+
+                Using command As New SqliteCommand(query, connection)
+                    command.Parameters.AddWithValue("@status", newStatus)
+                    command.Parameters.AddWithValue("@requiredStatus", requiredStatus)
                     command.Parameters.AddWithValue("@id", taskIds(lstTasks.SelectedIndex))
 
                     If command.ExecuteNonQuery() = 0 Then
-                        MessageBox.Show("The selected task could not be found.")
+                        MessageBox.Show(unchangedMessage)
                         Return
                     End If
                 End Using
             End Using
 
+            ClearFields()
             LoadTasks()
-            MessageBox.Show("Task marked as complete.")
+            MessageBox.Show(successMessage)
         Catch ex As Exception
-            MessageBox.Show("Unable to update the task: " & ex.Message)
+            MessageBox.Show("Unable to update the task status: " & ex.Message)
         End Try
     End Sub
 

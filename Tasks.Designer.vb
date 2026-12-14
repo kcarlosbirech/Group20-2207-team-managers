@@ -38,6 +38,7 @@ Partial Class Tasks
         btnClear = New Button()
         btnback = New Button()
         btnMarkComplete = New Button()
+        btnStartTask = New Button()
         btnDeleteTask = New Button()
         lstTasks = New ListBox()
         SuspendLayout()
@@ -175,9 +176,18 @@ Partial Class Tasks
         btnback.Text = "Back"
         btnback.UseVisualStyleBackColor = True
         ' 
+        ' btnStartTask
+        '
+        btnStartTask.Location = New Point(432, 320)
+        btnStartTask.Name = "btnStartTask"
+        btnStartTask.Size = New Size(112, 35)
+        btnStartTask.TabIndex = 16
+        btnStartTask.Text = "Start Task"
+        btnStartTask.UseVisualStyleBackColor = True
+        '
         ' btnMarkComplete
-        ' 
-        btnMarkComplete.Location = New Point(432, 320)
+        '
+        btnMarkComplete.Location = New Point(550, 320)
         btnMarkComplete.Name = "btnMarkComplete"
         btnMarkComplete.Size = New Size(180, 35)
         btnMarkComplete.TabIndex = 14
@@ -186,10 +196,10 @@ Partial Class Tasks
         ' 
         ' btnDeleteTask
         '
-        btnDeleteTask.Location = New Point(618, 320)
+        btnDeleteTask.Location = New Point(432, 363)
         btnDeleteTask.Name = "btnDeleteTask"
         btnDeleteTask.Size = New Size(160, 35)
-        btnDeleteTask.TabIndex = 16
+        btnDeleteTask.TabIndex = 17
         btnDeleteTask.Text = "Delete Task"
         btnDeleteTask.UseVisualStyleBackColor = True
         '
@@ -207,6 +217,7 @@ Partial Class Tasks
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(778, 444)
         Controls.Add(btnDeleteTask)
+        Controls.Add(btnStartTask)
         Controls.Add(btnMarkComplete)
         Controls.Add(lstTasks)
         Controls.Add(btnback)
@@ -247,6 +258,7 @@ Partial Class Tasks
     Friend WithEvents btnClear As Button
     Friend WithEvents btnback As Button
     Friend WithEvents btnMarkComplete As Button
+    Friend WithEvents btnStartTask As Button
     Friend WithEvents btnDeleteTask As Button
     Friend WithEvents lstTasks As ListBox
 End Class
