@@ -22,9 +22,40 @@ Partial Class ProjectData
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        components = New System.ComponentModel.Container
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
-        Me.Text = "ProjectData"
+        btnAddProject = New Button()
+        btnEditProject = New Button()
+        SuspendLayout()
+        ' 
+        ' btnAddProject
+        ' 
+        btnAddProject.Location = New Point(78, 86)
+        btnAddProject.Name = "btnAddProject"
+        btnAddProject.Size = New Size(112, 34)
+        btnAddProject.TabIndex = 0
+        btnAddProject.Text = "Add Project"
+        btnAddProject.UseVisualStyleBackColor = True
+        ' 
+        ' btnEditProject
+        ' 
+        btnEditProject.Location = New Point(78, 137)
+        btnEditProject.Name = "btnEditProject"
+        btnEditProject.Size = New Size(112, 34)
+        btnEditProject.TabIndex = 1
+        btnEditProject.Text = "Edit Project"
+        btnEditProject.UseVisualStyleBackColor = True
+        ' 
+        ' ProjectData
+        ' 
+        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(800, 450)
+        Controls.Add(btnEditProject)
+        Controls.Add(btnAddProject)
+        Name = "ProjectData"
+        Text = "ProjectData"
+        ResumeLayout(False)
     End Sub
+
+    Friend WithEvents btnAddProject As Button
+    Friend WithEvents btnEditProject As Button
 End Class

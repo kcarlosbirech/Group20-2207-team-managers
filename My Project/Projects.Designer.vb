@@ -28,6 +28,8 @@ Partial Class Projects
         txtDescription = New TextBox()
         Description = New Label()
         btnAddProject = New Button()
+        btnEditProject = New Button()
+        btnDeleteProject = New Button()
         btnClear = New Button()
         btnBack = New Button()
         lstProjects = New ListBox()
@@ -36,7 +38,7 @@ Partial Class Projects
         ' title
         ' 
         title.AutoSize = True
-        title.Font = New Font("Arial", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        title.Font = New Font("Arial", 18.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         title.Location = New Point(191, 9)
         title.Name = "title"
         title.Size = New Size(302, 43)
@@ -89,20 +91,38 @@ Partial Class Projects
         ' 
         ' btnClear
         ' 
+        btnEditProject.Location = New Point(52, 254)
+        btnEditProject.Name = "btnEditProject"
+        btnEditProject.Size = New Size(120, 35)
+        btnEditProject.TabIndex = 6
+        btnEditProject.Text = "Edit Project"
+        btnEditProject.UseVisualStyleBackColor = True
+        ' 
+        ' btnDeleteProject
+        ' 
+        btnDeleteProject.Location = New Point(202, 254)
+        btnDeleteProject.Name = "btnDeleteProject"
+        btnDeleteProject.Size = New Size(120, 35)
+        btnDeleteProject.TabIndex = 7
+        btnDeleteProject.Text = "Delete Project"
+        btnDeleteProject.UseVisualStyleBackColor = True
+        ' 
+        ' btnClear
+        ' 
         btnClear.Location = New Point(202, 213)
         btnClear.Name = "btnClear"
         btnClear.Size = New Size(100, 35)
-        btnClear.TabIndex = 6
+        btnClear.TabIndex = 8
         btnClear.Text = "Clear"
         btnClear.UseVisualStyleBackColor = True
         ' 
         ' btnBack
         ' 
         btnBack.AutoSize = True
-        btnBack.Location = New Point(202, 254)
+        btnBack.Location = New Point(352, 254)
         btnBack.Name = "btnBack"
         btnBack.Size = New Size(100, 35)
-        btnBack.TabIndex = 7
+        btnBack.TabIndex = 9
         btnBack.Text = "back"
         btnBack.UseVisualStyleBackColor = True
         ' 
@@ -116,12 +136,14 @@ Partial Class Projects
         ' 
         ' Projects
         ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
+        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(778, 444)
         Controls.Add(lstProjects)
         Controls.Add(btnBack)
         Controls.Add(btnClear)
+        Controls.Add(btnDeleteProject)
+        Controls.Add(btnEditProject)
         Controls.Add(btnAddProject)
         Controls.Add(Description)
         Controls.Add(txtDescription)
@@ -140,12 +162,12 @@ Partial Class Projects
     Friend WithEvents title As Label
     Friend WithEvents projectname As Label
     Friend WithEvents Txtprojectname As TextBox
-    Friend WithEvents TextBox1 As TextBox
     Friend WithEvents txtDescription As TextBox
     Friend WithEvents Description As Label
     Friend WithEvents btnAddProject As Button
+    Friend WithEvents btnEditProject As Button
+    Friend WithEvents btnDeleteProject As Button
     Friend WithEvents btnClear As Button
-    Friend WithEvents Button1 As Button
     Friend WithEvents btnBack As Button
     Friend WithEvents lstProjects As ListBox
 End Class
