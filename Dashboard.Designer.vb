@@ -1,9 +1,10 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Dashboard
     Inherits System.Windows.Forms.Form
 
-    'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    Private components As System.ComponentModel.IContainer
+
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -14,147 +15,200 @@ Partial Class Dashboard
         End Try
     End Sub
 
-    'Required by the Windows Form Designer
-    Private components As System.ComponentModel.IContainer
-
-    'NOTE: The following procedure is required by the Windows Form Designer
-    'It can be modified using the Windows Form Designer.  
-    'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+
+        panelSidebar = New Panel()
+        panelMain = New Panel()
+        panelTaskCard = New Panel()
+
+        lblAppName = New Label()
+        lblWelcome = New Label()
+        lblSubtitle = New Label()
+        lblTaskHeading = New Label()
+
         title = New Label()
         lblTaskSummary = New Label()
         progressTaskCompletion = New ProgressBar()
+
         btnmembers = New Button()
         btntask = New Button()
         btnprojects = New Button()
         btndeadlines = New Button()
         btnreports = New Button()
         btnlogout = New Button()
+
+        panelSidebar.SuspendLayout()
+        panelMain.SuspendLayout()
+        panelTaskCard.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' title
-        ' 
-        title.AutoSize = True
-        title.Font = New Font("Arial", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        title.Location = New Point(12, 29)
-        title.Name = "title"
-        title.Size = New Size(727, 43)
-        title.TabIndex = 0
-        title.Text = "TEAM PROJECT MANAGEMENT SYSTEM"
-        ' 
-        ' lblTaskSummary
-        '
-        lblTaskSummary.AutoSize = True
-        lblTaskSummary.Location = New Point(64, 370)
-        lblTaskSummary.Name = "lblTaskSummary"
-        lblTaskSummary.Size = New Size(345, 25)
-        lblTaskSummary.TabIndex = 7
-        lblTaskSummary.Text = "Tasks: 0 total  |  0 in progress  |  0 completed  |  0 overdue"
-        '
-        ' progressTaskCompletion
-        '
-        progressTaskCompletion.Location = New Point(64, 400)
-        progressTaskCompletion.Name = "progressTaskCompletion"
-        progressTaskCompletion.Size = New Size(595, 23)
-        progressTaskCompletion.TabIndex = 8
-        '
-        ' btnmembers
-        ' 
-        btnmembers.BackColor = Color.LightBlue
-        btnmembers.Font = New Font("Arial", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnmembers.Location = New Point(64, 90)
-        btnmembers.Name = "btnmembers"
-        btnmembers.Size = New Size(150, 45)
-        btnmembers.TabIndex = 1
-        btnmembers.Text = "Team members"
-        btnmembers.UseVisualStyleBackColor = False
-        ' 
-        ' btntask
-        ' 
-        btntask.BackColor = Color.LightGreen
-        btntask.Font = New Font("Arial", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btntask.Location = New Point(509, 90)
-        btntask.Name = "btntask"
-        btntask.Size = New Size(150, 45)
-        btntask.TabIndex = 2
-        btntask.Text = "Manage task"
-        btntask.UseVisualStyleBackColor = False
-        ' 
-        ' btnprojects
-        ' 
-        btnprojects.BackColor = Color.LightSkyBlue
-        btnprojects.Font = New Font("Arial", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnprojects.Location = New Point(73, 188)
-        btnprojects.Name = "btnprojects"
-        btnprojects.Size = New Size(150, 45)
-        btnprojects.TabIndex = 3
-        btnprojects.Text = "Projects"
-        btnprojects.UseVisualStyleBackColor = False
-        ' 
-        ' btndeadlines
-        ' 
-        btndeadlines.BackColor = Color.Khaki
-        btndeadlines.Font = New Font("Arial", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btndeadlines.Location = New Point(509, 188)
-        btndeadlines.Name = "btndeadlines"
-        btndeadlines.Size = New Size(150, 45)
-        btndeadlines.TabIndex = 4
-        btndeadlines.Text = "Deadlines"
-        btndeadlines.UseVisualStyleBackColor = False
-        ' 
-        ' btnreports
-        ' 
-        btnreports.BackColor = Color.LightGray
-        btnreports.Font = New Font("Arial", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnreports.Location = New Point(73, 298)
-        btnreports.Name = "btnreports"
-        btnreports.Size = New Size(150, 45)
-        btnreports.TabIndex = 5
-        btnreports.Text = "Reports"
-        btnreports.UseVisualStyleBackColor = False
-        ' 
-        ' btnlogout
-        ' 
-        btnlogout.BackColor = Color.IndianRed
-        btnlogout.Font = New Font("Arial", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnlogout.Location = New Point(509, 298)
-        btnlogout.Name = "btnlogout"
-        btnlogout.Size = New Size(150, 45)
-        btnlogout.TabIndex = 6
+
+        ' SIDEBAR
+
+        panelSidebar.BackColor = Color.FromArgb(20, 32, 52)
+        panelSidebar.Dock = DockStyle.Left
+        panelSidebar.Width = 250
+
+        ' APPLICATION NAME
+
+        lblAppName.Text = "TEAM MANAGER"
+        lblAppName.Font = New Font("Arial", 17, FontStyle.Bold)
+        lblAppName.ForeColor = Color.White
+        lblAppName.Location = New Point(25, 35)
+        lblAppName.Size = New Size(210, 40)
+
+        ' NAVIGATION BUTTONS
+
+        StyleButton(btnmembers, "Team Members", 120)
+        StyleButton(btnprojects, "Projects", 185)
+        StyleButton(btntask, "Manage Tasks", 250)
+        StyleButton(btndeadlines, "Deadlines", 315)
+        StyleButton(btnreports, "Reports", 380)
+
+        ' LOGOUT BUTTON
+
         btnlogout.Text = "Logout"
-        btnlogout.UseVisualStyleBackColor = False
-        ' 
-        ' Dashboard
-        ' 
-        AutoScaleDimensions = New SizeF(10F, 25F)
+        btnlogout.Location = New Point(20, 680)
+        btnlogout.Size = New Size(210, 48)
+        btnlogout.BackColor = Color.FromArgb(180, 65, 65)
+        btnlogout.ForeColor = Color.White
+        btnlogout.Font = New Font("Arial", 11, FontStyle.Bold)
+        btnlogout.FlatStyle = FlatStyle.Flat
+        btnlogout.FlatAppearance.BorderSize = 0
+        btnlogout.Anchor = AnchorStyles.Left Or
+                           AnchorStyles.Right Or
+                           AnchorStyles.Bottom
+
+        panelSidebar.Controls.Add(lblAppName)
+        panelSidebar.Controls.Add(btnmembers)
+        panelSidebar.Controls.Add(btnprojects)
+        panelSidebar.Controls.Add(btntask)
+        panelSidebar.Controls.Add(btndeadlines)
+        panelSidebar.Controls.Add(btnreports)
+        panelSidebar.Controls.Add(btnlogout)
+
+        ' MAIN PANEL
+
+        panelMain.BackColor = Color.FromArgb(244, 246, 250)
+        panelMain.Dock = DockStyle.Fill
+
+        ' DASHBOARD TITLE
+
+        title.Text = "TEAM PROJECT MANAGEMENT SYSTEM"
+        title.Font = New Font("Arial", 20, FontStyle.Bold)
+        title.ForeColor = Color.FromArgb(20, 32, 52)
+        title.Location = New Point(40, 35)
+        title.Size = New Size(750, 45)
+
+        ' WELCOME MESSAGE
+
+        lblWelcome.Text = "Welcome to Your Dashboard"
+        lblWelcome.Font = New Font("Arial", 15, FontStyle.Bold)
+        lblWelcome.ForeColor = Color.FromArgb(50, 60, 75)
+        lblWelcome.Location = New Point(42, 100)
+        lblWelcome.Size = New Size(500, 35)
+
+        lblSubtitle.Text = "Manage your projects, team and tasks in one place."
+        lblSubtitle.Font = New Font("Arial", 10, FontStyle.Regular)
+        lblSubtitle.ForeColor = Color.Gray
+        lblSubtitle.Location = New Point(42, 140)
+        lblSubtitle.Size = New Size(600, 25)
+
+        ' TASK SUMMARY CARD
+
+        panelTaskCard.BackColor = Color.White
+        panelTaskCard.Location = New Point(40, 200)
+        panelTaskCard.Size = New Size(850, 220)
+        panelTaskCard.Anchor = AnchorStyles.Top Or
+                               AnchorStyles.Left Or
+                               AnchorStyles.Right
+
+        lblTaskHeading.Text = "TASK PERFORMANCE"
+        lblTaskHeading.Font = New Font("Arial", 14, FontStyle.Bold)
+        lblTaskHeading.ForeColor = Color.FromArgb(20, 32, 52)
+        lblTaskHeading.Location = New Point(30, 25)
+        lblTaskHeading.Size = New Size(400, 30)
+
+        lblTaskSummary.Text = "TOTAL TASKS: 0 | IN PROGRESS: 0 | COMPLETED: 0 | OVERDUE: 0"
+        lblTaskSummary.Font = New Font("Arial", 10, FontStyle.Bold)
+        lblTaskSummary.ForeColor = Color.FromArgb(70, 80, 95)
+        lblTaskSummary.Location = New Point(30, 85)
+        lblTaskSummary.Size = New Size(790, 35)
+
+        progressTaskCompletion.Location = New Point(30, 145)
+        progressTaskCompletion.Size = New Size(780, 25)
+        progressTaskCompletion.Minimum = 0
+        progressTaskCompletion.Maximum = 1
+        progressTaskCompletion.Value = 0
+        progressTaskCompletion.ForeColor = Color.FromArgb(245, 130, 32)
+
+        panelTaskCard.Controls.Add(lblTaskHeading)
+        panelTaskCard.Controls.Add(lblTaskSummary)
+        panelTaskCard.Controls.Add(progressTaskCompletion)
+
+        panelMain.Controls.Add(title)
+        panelMain.Controls.Add(lblWelcome)
+        panelMain.Controls.Add(lblSubtitle)
+        panelMain.Controls.Add(panelTaskCard)
+
+        ' DASHBOARD FORM
+
+        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.White
-        ClientSize = New Size(800, 450)
-        Controls.Add(progressTaskCompletion)
-        Controls.Add(lblTaskSummary)
-        Controls.Add(btnlogout)
-        Controls.Add(btnreports)
-        Controls.Add(btndeadlines)
-        Controls.Add(btnprojects)
-        Controls.Add(btntask)
-        Controls.Add(btnmembers)
-        Controls.Add(title)
+        BackColor = Color.FromArgb(244, 246, 250)
+        ClientSize = New Size(1200, 750)
+        MinimumSize = New Size(950, 650)
+
+        Controls.Add(panelMain)
+        Controls.Add(panelSidebar)
+
         Name = "Dashboard"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "Team Project Management Dashboard"
+        Text = "Team Project Management System"
         WindowState = FormWindowState.Maximized
+
+        panelTaskCard.ResumeLayout(False)
+        panelMain.ResumeLayout(False)
+        panelSidebar.ResumeLayout(False)
         ResumeLayout(False)
-        PerformLayout()
+
     End Sub
+
+    ' BUTTON DESIGN
+
+    Private Sub StyleButton(btn As Button, caption As String, top As Integer)
+
+        btn.Text = caption
+        btn.Location = New Point(20, top)
+        btn.Size = New Size(210, 48)
+        btn.BackColor = Color.FromArgb(20, 32, 52)
+        btn.ForeColor = Color.White
+        btn.Font = New Font("Arial", 11, FontStyle.Bold)
+        btn.FlatStyle = FlatStyle.Flat
+        btn.FlatAppearance.BorderSize = 0
+        btn.TextAlign = ContentAlignment.MiddleLeft
+        btn.Padding = New Padding(15, 0, 0, 0)
+        btn.Cursor = Cursors.Hand
+
+    End Sub
+
+    Friend WithEvents panelSidebar As Panel
+    Friend WithEvents panelMain As Panel
+    Friend WithEvents panelTaskCard As Panel
+
+    Friend WithEvents lblAppName As Label
+    Friend WithEvents lblWelcome As Label
+    Friend WithEvents lblSubtitle As Label
+    Friend WithEvents lblTaskHeading As Label
 
     Friend WithEvents title As Label
     Friend WithEvents lblTaskSummary As Label
     Friend WithEvents progressTaskCompletion As ProgressBar
+
     Friend WithEvents btnmembers As Button
     Friend WithEvents btntask As Button
     Friend WithEvents btnprojects As Button
     Friend WithEvents btndeadlines As Button
     Friend WithEvents btnreports As Button
     Friend WithEvents btnlogout As Button
+
 End Class
