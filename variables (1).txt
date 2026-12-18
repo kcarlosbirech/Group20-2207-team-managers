@@ -1,0 +1,192 @@
+TEAM PROJECT MANAGEMENT SYSTEM
+PHASE ONE - VARIABLE NAMING AND DATA TYPES
+Language: Visual Basic .NET
+Database: SQLite
+
+NAMING CONVENTIONS
+- Use camelCase for local variables and private fields (e.g. memberName).
+- Use PascalCase for classes and custom types (e.g. ProjectChoice).
+- Use meaningful names that describe the value.
+- Use Boolean for true/false conditions.
+- Use Integer for whole-number IDs and counts.
+- Use String for text, identifiers, and values that may contain leading zeroes.
+- Use Date for dates and deadlines.
+- Use nullable types (e.g. Date?) when a value may be missing.
+
+============================================================
+1. LOGIN FORM
+============================================================
+
+Dim username As String
+' String because usernames contain text and may include letters,
+' numbers, punctuation, or symbols.
+
+Dim password As String
+' String because passwords are text sequences and may contain
+' letters, numbers, and symbols. Do not store plain-text passwords
+' in the database; store a securely generated password hash.
+
+Dim enteredUsername As String
+' String because this stores the username typed into the login form.
+
+Dim enteredPassword As String
+' String because this stores the password typed into the login form.
+
+Dim isAuthenticated As Boolean
+' Boolean because login validation has only two outcomes:
+' authenticated (True) or not authenticated (False).
+
+============================================================
+2. PROJECTS FORM
+============================================================
+
+Dim projectId As Integer
+' Integer because a database project ID is a whole-number identifier.
+
+Dim projectName As String
+' String because a project name is text and can contain spaces.
+
+Dim projectDescription As String
+' String because a description is free-form text.
+
+Dim selectedProjectId As Integer
+' Integer because it stores the whole-number ID of the selected project.
+
+Dim projectIds As List(Of Integer)
+' List(Of Integer) because it stores multiple whole-number project IDs.
+
+============================================================
+3. TEAM MEMBERS FORM
+============================================================
+
+Dim memberId As Integer
+' Integer because a database member ID is a whole number.
+
+Dim memberName As String
+' String because names contain letters, spaces, apostrophes, and
+' sometimes hyphens; they are not quantities for arithmetic.
+
+Dim registration As String
+' String because registration numbers are identifiers, not quantities.
+' They may contain letters or leading zeroes, and arithmetic is not needed.
+
+Dim email As String
+' String because an email address contains text characters such as
+' @ and periods; it is not a numeric value.
+
+Dim phoneNumber As String
+' String because phone numbers are identifiers, not quantities.
+' A number may start with 0 or a country prefix such as +254, and
+' arithmetic is not performed on it. This is optional if the form
+' and database do not currently collect phone numbers.
+
+Dim memberRole As String
+' String because the role is a text label such as Leader, Developer,
+' or Tester.
+
+============================================================
+4. TASKS FORM
+============================================================
+
+Dim taskId As Integer
+' Integer because a database task ID is a whole-number identifier.
+
+Dim taskName As String
+' String because a task name is descriptive text.
+
+Dim assignedTo As String
+' String because the current Tasks table stores the assigned member
+' name as text in the AssignedTo column.
+
+Dim deadline As Date
+' Date because a deadline represents a calendar date and may need
+' date comparisons to identify overdue tasks.
+
+Dim optionalDeadline As Date?
+' Nullable Date because a deadline may be absent (Nothing).
+
+Dim taskStatus As String
+' String because statuses are text labels such as Not Started,
+' In Progress, and Completed.
+
+Dim projectId As Integer
+' Integer because ProjectId links the task to a whole-number project ID.
+
+Dim taskIds As List(Of Integer)
+' List(Of Integer) because it stores the IDs of multiple tasks.
+
+Dim taskDeadlines As List(Of Date?)
+' List(Of Date?) because each task may have a deadline or no deadline.
+
+Dim taskStatuses As List(Of String)
+' List(Of String) because it stores the text status of each task.
+
+Dim isOverdue As Boolean
+' Boolean because a task is either overdue (True) or not overdue (False).
+
+============================================================
+5. DASHBOARD
+============================================================
+
+Dim totalTasks As Integer
+' Integer because it counts tasks; a task count is a whole number.
+
+Dim completedTasks As Integer
+' Integer because it counts completed tasks.
+
+Dim inProgressTasks As Integer
+' Integer because it counts tasks currently in progress.
+
+Dim overdueTasks As Integer
+' Integer because it counts overdue tasks.
+
+Dim completionPercentage As Double
+' Double because a percentage may contain a fractional value,
+' for example 66.67. Use this only if the dashboard calculates
+' and displays a percentage.
+
+============================================================
+6. GENERAL DATABASE AND VALIDATION VARIABLES
+============================================================
+
+Dim connection As SqliteConnection
+' SqliteConnection because this variable represents a connection
+' to the SQLite database, not ordinary text or a number.
+
+Dim query As String
+' String because an SQL command is written as text.
+
+Dim isValid As Boolean
+' Boolean because validation produces a True or False result.
+
+Dim errorMessage As String
+' String because an error message is text shown to the user.
+
+Dim selectedIndex As Integer
+' Integer because a ListBox or ComboBox item index is a whole number.
+
+Dim result As DialogResult
+' DialogResult because a Windows Forms message box returns a
+' predefined result such as Yes, No, or Cancel.
+
+============================================================
+IMPORTANT DATA-TYPE EXAMPLE: PHONE NUMBER
+============================================================
+
+A phone number should normally be stored as String, not Integer or Long.
+
+Reasons:
+1. It may begin with zero, for example 0712345678.
+2. It may include a country prefix, for example +254.
+3. It may contain formatting characters such as spaces or hyphens.
+4. It is an identifier used to contact someone, not a value used
+   for addition, subtraction, or other arithmetic.
+
+NOTE ABOUT THE CURRENT PROJECT
+- The current Members table fields confirmed in the project are:
+  Id, MemberName, Registration, Email, and Role.
+- PhoneNumber above is an optional example. Do not use it in SQL
+  until a PhoneNumber column and corresponding form control are added.
+- The current Tasks code uses TaskName, AssignedTo, Deadline,
+  Status, and ProjectId.
+- Match variable names and SQL column names to the actual project.
